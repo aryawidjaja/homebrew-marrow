@@ -1,8 +1,8 @@
 class Marrow < Formula
   desc "Persistent, shared memory for AI agents - so they stop forgetting and stop colliding"
   homepage "https://github.com/aryawidjaja/marrow"
-  url "https://github.com/aryawidjaja/marrow/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "a8e17bd2a6516dc437be745ec7ab1da1873904c0e6b6b0f5792a4d84b84a68a3"
+  url "https://github.com/aryawidjaja/marrow/archive/refs/tags/v0.7.1.tar.gz"
+  sha256 "1f5268dd06995ee93947498a428f1371e5d0d744397a8ae863cd163413ab21e1"
   license "AGPL-3.0-only"
   head "https://github.com/aryawidjaja/marrow.git", branch: "main"
 
@@ -32,6 +32,6 @@ class Marrow < Formula
   end
 
   test do
-    assert_match "marrow 0.7.0", shell_output("#{bin}/marrow --version")
+    assert_match "marrow 0.7.1", shell_output("#{bin}/marrow --version")
   end
 end
