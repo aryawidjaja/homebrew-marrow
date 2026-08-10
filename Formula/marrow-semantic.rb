@@ -1,8 +1,8 @@
 class MarrowSemantic < Formula
   desc "Marrow with semantic search built in (local fastembed embeddings)"
   homepage "https://github.com/aryawidjaja/marrow"
-  url "https://github.com/aryawidjaja/marrow/archive/refs/tags/v0.7.3.tar.gz"
-  sha256 "418e3b0d27ee8e26f7d24534ec1cd35893fc269e8d0a10fd7ac6a737590543c6"
+  url "https://github.com/aryawidjaja/marrow/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "4731e09f2fd22121009af6c6a9fd90fe189617cef9e871a216022389c9a2741c"
   license "AGPL-3.0-only"
   head "https://github.com/aryawidjaja/marrow.git", branch: "main"
 
@@ -29,6 +29,6 @@ class MarrowSemantic < Formula
   end
 
   test do
-    assert_match "marrow 0.7.3", shell_output("#{bin}/marrow --version")
+    assert_match "marrow 0.8.0", shell_output("#{bin}/marrow --version")
   end
 end
