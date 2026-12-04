@@ -1,8 +1,8 @@
 class MarrowSemantic < Formula
   desc "Marrow with semantic search built in (local fastembed embeddings)"
   homepage "https://github.com/aryawidjaja/marrow"
-  url "https://github.com/aryawidjaja/marrow/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "4731e09f2fd22121009af6c6a9fd90fe189617cef9e871a216022389c9a2741c"
+  url "https://github.com/aryawidjaja/marrow/archive/refs/tags/v1.0.0.tar.gz"
+  sha256 "b7aa2434bfe0f4f2da34f60fb479597be4c3d7609f453059afccfa53ce9b83a3"
   license "AGPL-3.0-only"
   head "https://github.com/aryawidjaja/marrow.git", branch: "main"
 
@@ -16,6 +16,8 @@ class MarrowSemantic < Formula
     system "cargo", "install", "--locked", "--features", "embed-fastembed",
            "--root", prefix, "--path", "crates/marrow-mcp"
     system "cargo", "install", "--locked", "--root", prefix, "--path", "crates/marrow-web"
+    # marrowd delivers agent messages; marrow-mcp starts it from the same bin directory
+    system "cargo", "install", "--locked", "--root", prefix, "--path", "crates/marrow-daemon"
   end
 
   def caveats
@@ -29,6 +31,6 @@ class MarrowSemantic < Formula
   end
 
   test do
-    assert_match "marrow 0.8.0", shell_output("#{bin}/marrow --version")
+    assert_match "marrow 1.0.0", shell_output("#{bin}/marrow --version")
   end
 end
